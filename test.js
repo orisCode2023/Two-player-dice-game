@@ -1,177 +1,114 @@
-const container = document.querySelector('.container')
-const mainGame = addElementWithClass('main', 'main-game')
+const player1Name = document.getElementById('name-player1')
+console.log('name1', player1Name.textContent)
+const player2Name = document.getElementById('name-player2')
+console.log('name1', player2Name)
+const player1Current = document.getElementById('counter-turn-player1')
+const player2Current = document.getElementById('counter-turn-player2')
+const player1Total = document.getElementById('counter-score-player1')
+const player2Total = document.getElementById('counter-score-player2')
+const cube1 = document.getElementById('cube1')
+const cube2 = document.getElementById('cube2')
 
-function createHtmlElement(tag) {
-    return document.createElement(tag)
-}
-function addElementWithClass(tag, ...className) {
-    const element = createHtmlElement(tag)
-    element.classList.add(...className)
-    return element
-}
 
-function addElementWithIdAndText(tag, tagId, text) {
-    const element = createHtmlElement(tag)
-    element.id = tagId
-    element.textContent = text
-    return element
-}
-function addElementWithTextContent(tag, text) {
-    tag = createHtmlElement(tag)
-    tag.textContent = text
-    return tag
-}
+let isTurn;
 
-function addElementWithTextContentAndClass(tag, className, text) {
-    tag = addElementWithClass(tag, className)
-    tag.textContent = text
-    return tag
-}
 
-function getId(arr){
-    return arr.length + 1
+function isPlayer1Turn(){
+    return isTurn === player1Name.textContent
 }
-
 
 function randomStart(){
-    const states = ['Danny', 'Ron']
+    const players = ['Danny', 'Ron']
     const start = (Math.floor(Math.random() * 2))
-    return states[start]
+    return players[start]
 }
 
 function rollRandom(){
     return Math.floor(Math.random() * 6) + 1
 }
 
-function headLines(){
-    const headLine = addElementWithClass('header', 'game-head-lines')
-    const head = addElementWithTextContentAndClass('h1', 'head-line', 'Dice Game')
-    const subHead = addElementWithTextContentAndClass('p', 'sub-head', 'Be the first to reach 100 points!')
-    headLine.append(head, subHead)
-    container.append(headLine)
-
-}
-
-function createPlayer(name, playerNumber){
-    const player = addElementWithClass('div', 'player', playerNumber)
-    const playerName = addElementWithIdAndText('h2', `name-${playerNumber}`, name)
-    const totalScore = addElementWithIdAndText('p', `score-${playerNumber}`, 'Total score')
-    const currentTurn = addElementWithIdAndText('p', `turn-${playerNumber}`, 'current turn')
-    const counterScore = addElementWithIdAndText('p', `counter-score-${playerNumber}` , '0')
-    const counterTurn = addElementWithIdAndText('p', `counter-turn-${playerNumber}`, '0') 
-    player.append(
-        playerName,
-        totalScore,
-        currentTurn,
-        counterScore,
-        counterTurn
-    )
-    return player
-}
-
-
-function addPlayers(){
-    const playersArr = []
-    const player1 = createPlayer('Danny','player'+getId(playersArr))
-    playersArr.push(player1)
-    const player2 = createPlayer('Ron','player'+getId(playersArr))
-    playersArr.push(player2)
-    const players = addElementWithClass('div', 'players')
-    players.append(player1, player2)
-    mainGame.append(players)
-}
-
-
-function createCube(cubeNumber){
-    const cube = addElementWithClass('div', 'cube', cubeNumber)
-    return cube
-}
-
-function addCubes(){
-    const cubesArr = []
-    const cube1 = createCube('cube'+getId(cubesArr))
-    cubesArr.push(cube1)
-    const cube2 = createCube('cube'+getId(cubesArr))
-    cubesArr.push(cube2)
-    const cubes = addElementWithClass('div', 'cubes')
-    cubes.append(cube1, cube2)
-    mainGame.append(cubes)
-}
-
-function buttons(){
-    const buttonsGame = addElementWithClass('div', 'buttons')
-    const roll = addElementWithTextContentAndClass('button', 'roll', 'Roll Dice')
-    const pass = addElementWithTextContentAndClass('button', 'pass', 'Pass Turn')
-    const startGame = addElementWithTextContentAndClass('button', 'start', 'Press To start')
-    buttonsGame.append(roll, pass, startGame)
-    mainGame.append(buttonsGame)
-}
-
 function roll(){
     const rollBtn = document.querySelector('.roll')
-    rollBtn.addEventListener('click', writeToCube())
-    
+    rollBtn.addEventListener('click', checkCubesValues())
 }
 
-function writeToCube(){
-    const player1Current = document.getElementById("counter-turn-player1")
-    const player2Current = document.getElementById("counter-turn-player1")
-    const cube1 = document.querySelector('.cube1')
-    const cube2 = document.querySelector('.cube2')
-    const num1 = rollRandom()
-    const num2 = rollRandom()
-    cube1.textContent = num1
-    cube2.textContent = num2
-    const sum = num1 + num2
-    if (num1 === num2) {
-        if (player1Current.textContent > 0){
-            document.getElementById('counter-score-player1').textContent = 0
-        } else {
-            document.getElementById('counter-score-player2').textContent = 0
-        }
+function isEven(){
+    if (isPlayer1Turn()){
+        player1Current.textContent = 0
     } else {
-        if (player1Current.textContent > 0){
-            player1Current.textContent += sum
-        } else {
-            player2Current.textContent += sum
-        }
+        player2Current.textContent = 0
+    }
+}
+
+function addSumDice(sum){
+    let newVal;
+    if (isPlayer1Turn()){
+        console.log("va" , Number(player1Current.textContent))
+        newVal = Number(player1Current.textContent) += sum
+        player1Current.textContent = newVal
+    } else {
+        newVal = Number(player2Current.textContent) += sum
+        player2Current.textContent = newVal
+    }
+}
+
+function checkCubesValues(){
+    cube1.textContent = rollRandom()
+    cube2.textContent = rollRandom()
+    if (cube1.textContent === cube2.textContent) {
+        isEven()
+        alert('This no longer your turn ')
+        isTurn = player2Name.textContent
+    } else {
+        addSumDice(Number(cube1.textContent) + Number(cube2.textContent))
+        alert('Do you want to Roll or Pass')
     }
 }
 
 function pass(){
     const passBtn = document.querySelector('.pass')
     passBtn.addEventListener('click', () => {
-        
+        if (isPlayer1Turn()){
+            Number(player1Total.textContent = player1Current.textContent)
+            player1Current.textContent = 0
+        } else {
+            Number(player2Total.textContent = player2Current.textContent)
+            player2Current.textContent = 0
+        }
     })
 }
 
+function resetValues(){
+    player1Current.textContent = 0
+    player2Current.textContent = 0
+    player1Total.textContent = 0
+    player2Total.textContent = 0
+
+}
 
 function startGame(){
     const start = document.querySelector('.start')
+    isTurn = randomStart()
     start.addEventListener('click', () => {
-
-        const result =  randomStart()
-        const player1Name = document.getElementById('name-player1')
-        if (result === player1Name.textContent){
+        resetValues()
+        if (isPlayer1Turn()){
             alert(`${player1Name.textContent} starts`)
-            writeToCube()
+            alert(`${player1Name.textContent} Plaeas press the Roll Buttons`)
         } else {
-            alert(document.getElementById('name-player2').textContent + " starts")
-            writeToCube()
+            alert(`${player2Name} starts`)
+            alert(`${player2Name.textContent} Plaeas press the Roll Buttons`)
         }
-    })}
+    })
+}
     
 
 
 
 function main(){
-    headLines()
-    container.append(mainGame)
-    addPlayers()
-    addCubes()
-    buttons()
     startGame()
     roll()
+    pass()
 }
+
 
 main()

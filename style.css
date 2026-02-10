@@ -50,15 +50,71 @@ header h1 {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
+    justify-content: center;
+    align-items: center;
     margin-bottom: 30px;
+}
+.player-state {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+}
+
+.player p {
+    color: #2d3748;
+    font-weight: bold;
 }
 
 .cubes {
     display: flex;
     justify-content: center;
+    align-items: center;
     margin-bottom: 30px;
+    gap: 10px;
+}
+#cube1 {
     width: 120px;
     height: 120px;
     perspective: 1000px;
     border: 1px solid black;
+    align-content: center;
+    padding-left: 50px;
+    font-size: x-large;
+} 
+#cube2 {
+    width: 120px;
+    height: 120px;
+    perspective: 1000px;
+    border: 1px solid black;
+    align-content: center;
+    padding-left: 50px;
+    font-size: x-large;
+} 
+
+
+.buttons {
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 160px;
+    justify-content: center;
+}
+.buttons button {
+    padding: 10px;
+    background-color: #667eea;
+    border-radius: 5px;
+
+}
+.buttons:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
